@@ -1,0 +1,122 @@
+/* ===== Rainey Racing — 2027 season tracker ===== */
+/* loads on top of ../styles.css, so only page-specific bits live here */
+:root { --tk-head: 'Bahnschrift','Arial Narrow','Segoe UI',sans-serif; }
+
+.tk-hero {
+    position: relative; overflow: hidden;
+    padding: 72px 0 58px; text-align: center;
+    border-bottom: 3px solid var(--racing-red);
+}
+.tk-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('../images/race/rr-80.jpg') center/cover no-repeat;
+    opacity: .3;
+}
+.tk-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(13,11,24,.8), rgba(13,11,24,.95));
+}
+.tk-hero > .container { position: relative; z-index: 2; }
+.tk-crown {
+    display: inline-block; background: var(--gold); color: var(--carbon);
+    font-family: var(--tk-head); font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.5px; font-size: .86rem; padding: 8px 18px; border-radius: 7px; margin-bottom: 20px;
+}
+.tk-hero h1 {
+    color: #fff; text-transform: uppercase; letter-spacing: 1px; line-height: 1.04;
+    font-size: clamp(2rem, 5.6vw, 3.7rem); margin-bottom: 16px;
+}
+.tk-hero h1 span { color: var(--gold); display: block; }
+.tk-lede { color: var(--text); font-size: clamp(1rem, 2.2vw, 1.18rem); max-width: 640px; margin: 0 auto 16px; }
+.tk-through {
+    display: inline-block; color: var(--muted); font-size: .92rem;
+    border: 1px solid var(--line); background: rgba(23,20,42,.7); border-radius: 999px; padding: 7px 16px;
+}
+
+/* team totals */
+.tk-totals { background: var(--carbon-2); border-bottom: 1px solid var(--line); padding: 34px 0; }
+.tk-totals-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; text-align: center; }
+.tk-big { font-family: var(--tk-head); font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--gold); line-height: 1; }
+.tk-big-label { color: var(--muted); font-size: .88rem; margin-top: 7px; }
+.tk-points-note {
+    max-width: 760px; margin: 26px auto 0; color: var(--muted); font-size: .95rem; text-align: center;
+}
+.tk-points-note strong { color: var(--text); }
+
+/* class cards */
+.tk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 980px; margin: 0 auto; }
+.tk-card {
+    background: var(--carbon-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 22px; display: flex; flex-direction: column;
+}
+.tk-red    { border-top: 4px solid var(--racing-red); }
+.tk-yellow { border-top: 4px solid var(--yellow); }
+.tk-blue   { border-top: 4px solid var(--blue); }
+.tk-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.tk-num {
+    font-family: var(--tk-head); font-weight: 800; font-size: 1.45rem; min-width: 68px; text-align: center;
+    background: var(--carbon-3); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px;
+}
+.tk-red .tk-num { color: var(--racing-red-bright); }
+.tk-yellow .tk-num { color: var(--yellow); }
+.tk-blue .tk-num { color: #5b9bff; }
+.tk-card-head h3 { color: #fff; text-transform: uppercase; letter-spacing: 1px; font-size: 1.12rem; }
+.tk-card-head p { color: var(--muted); font-size: .86rem; margin: 2px 0 0; }
+
+.tk-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; text-align: center; }
+.tk-stat { background: var(--carbon-3); border-radius: 10px; padding: 12px 4px 10px; }
+.tk-stat span { display: block; font-family: var(--tk-head); font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--gold); }
+.tk-stat small { display: block; margin-top: 5px; line-height: 1.25; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; font-size: .66rem; }
+
+.tk-lines { list-style: none; margin: 14px 0 0; padding: 0; }
+.tk-lines li {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 8px 2px; border-bottom: 1px solid var(--line); font-size: .93rem;
+}
+.tk-lines span { color: var(--muted); }
+.tk-lines b { color: var(--text); font-weight: 600; }
+.tk-lines small { color: var(--muted); font-weight: 400; }
+
+.tk-last { margin-top: 14px; background: rgba(255,212,0,.06); border: 1px dashed rgba(255,212,0,.35); border-radius: 10px; padding: 10px 13px; }
+.tk-last-tag { color: var(--gold); font-family: var(--tk-head); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: .72rem; }
+.tk-last p { color: var(--text); font-size: .9rem; margin: 3px 0 0; }
+.tk-up { color: #4ade80; font-style: normal; font-weight: 700; font-size: .8rem; }
+.tk-even { color: var(--gold); font-style: normal; font-weight: 700; font-size: .8rem; }
+.tk-standing { color: var(--muted); font-size: .84rem; margin: 12px 0 0; text-align: center; }
+.tk-standing strong { color: var(--gold); }
+
+/* race log */
+.tk-section-alt { background: var(--carbon-2); }
+.tk-log { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+.tk-day { background: var(--carbon); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; padding: 16px 20px; }
+.tk-day header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 8px; }
+.tk-day time { color: #fff; font-family: var(--tk-head); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-size: 1.05rem; }
+.tk-day header span { color: var(--muted); font-size: .88rem; }
+.tk-day-note { color: var(--text); font-size: .93rem; margin: 0 0 8px; }
+.tk-day ul { list-style: none; margin: 0; padding: 0; }
+.tk-day li { padding: 10px 0; border-top: 1px solid var(--line); }
+.tk-row-head { color: #fff; font-weight: 600; display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+.tk-chip { background: var(--carbon-3); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; font-family: var(--tk-head); font-weight: 800; color: var(--gold); font-size: .85rem; }
+.tk-row-body { color: var(--text); font-size: .93rem; }
+.tk-leg { color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: .72rem; font-weight: 700; }
+.tk-dot { color: var(--muted); margin: 0 9px; }
+.tk-row-note { color: var(--muted); font-size: .86rem; margin-top: 3px; font-style: italic; }
+
+.tk-empty { text-align: center; background: var(--carbon); border: 1px dashed var(--line); border-radius: 12px; padding: 34px 24px; }
+.tk-empty span { font-size: 2.2rem; }
+.tk-empty h3 { color: #fff; text-transform: uppercase; letter-spacing: 1px; margin: 8px 0 6px; }
+.tk-empty p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+.tk-back { text-align: center; margin-top: 30px; }
+.tk-back a { color: var(--yellow); font-weight: 600; text-decoration: none; }
+.tk-back a:hover { text-decoration: underline; }
+
+@media (max-width: 820px) {
+    .tk-grid { grid-template-columns: 1fr; }
+    .tk-totals-grid { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
+}
+@media (max-width: 480px) {
+    .tk-totals-grid { grid-template-columns: repeat(2, 1fr); }
+    .tk-stat span { font-size: 1.55rem; }
+    .tk-stat small { font-size: .6rem; }
+}
