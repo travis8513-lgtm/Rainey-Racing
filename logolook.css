@@ -262,7 +262,7 @@
     width: 100%; height: 100%; object-fit: cover;
 }
 /* nudge each crop onto its kart rather than the empty track beside it */
-.duo-14 img  { object-position: 22% 52%; }   /* keeps the red 14 on the nose */
+.duo-14 img  { object-position: 70% 52%; }   /* keeps "antom" + both sponsor decals */
 .duo-10x img { object-position: 40% 50%; }   /* keeps "Rainey Racing 10X" readable */
 
 .driver-photo--duo .driver-num {
