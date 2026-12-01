@@ -240,10 +240,36 @@
    the 2026 Box Stock title, then the 10X he carries in RWYB. */
 .driver-10x .driver-num.num-14 { background: var(--banner-red); color: #fff; }
 .driver-10x .driver-num + .driver-num { margin-left: 0; }
-.driver-10x .driver-num { font-size: 2.1rem; padding: 3px 13px; }
-@media (max-width: 420px) {
-    .driver-10x .driver-num { font-size: 1.8rem; padding: 3px 11px; margin: 10px; }
-    .driver-10x .driver-num + .driver-num { margin-left: 0; }
+
+/* Travis's card shows BOTH his karts side by side: the #14 Phantom that won
+   the 2026 Box Stock title, and the 10X he carries in RWYB. Two photos, each
+   with its own plate, split down the middle of the usual photo area. */
+.driver-photo--duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    align-items: stretch;
+}
+.duo-shot {
+    position: relative; margin: 0; overflow: hidden;
+    /* plates sit at the TOP here: the #14 on the nose and the purple
+       "Rainey Racing 10X" lettering both live along the bottom of these
+       crops, and a bottom-left plate lands straight on top of them. */
+    display: flex; align-items: flex-start; justify-content: flex-start;
+}
+.duo-shot img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+}
+/* nudge each crop onto its kart rather than the empty track beside it */
+.duo-14 img  { object-position: 22% 52%; }   /* keeps the red 14 on the nose */
+.duo-10x img { object-position: 40% 50%; }   /* keeps "Rainey Racing 10X" readable */
+
+.driver-photo--duo .driver-num {
+    font-size: 1.55rem; padding: 2px 10px; margin: 10px;
+}
+@media (max-width: 480px) {
+    .driver-photo--duo .driver-num { font-size: 1.25rem; padding: 2px 8px; margin: 8px; }
 }
 .driver-3 .driver-num { background: var(--banner-blue); color: #fff; }
 
