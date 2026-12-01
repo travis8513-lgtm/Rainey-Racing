@@ -235,6 +235,16 @@
 .score-ronnie .score-num { color: var(--banner-blue); }
 
 .driver-10x .driver-num { background: var(--banner-10x); color: #fff; }
+
+/* Travis runs two karts, so his card carries two plates: the #14 that won
+   the 2026 Box Stock title, then the 10X he carries in RWYB. */
+.driver-10x .driver-num.num-14 { background: var(--banner-red); color: #fff; }
+.driver-10x .driver-num + .driver-num { margin-left: 0; }
+.driver-10x .driver-num { font-size: 2.1rem; padding: 3px 13px; }
+@media (max-width: 420px) {
+    .driver-10x .driver-num { font-size: 1.8rem; padding: 3px 11px; margin: 10px; }
+    .driver-10x .driver-num + .driver-num { margin-left: 0; }
+}
 .driver-3 .driver-num { background: var(--banner-blue); color: #fff; }
 
 /* number plates get the banner's outline treatment */
