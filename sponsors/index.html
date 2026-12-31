@@ -11,7 +11,7 @@
     <meta property="og:description" content="Your logo on three dirt karts at Camden Speedway, including the #14 that won the 2026 Box Stock championship. Packages from $100, or back us on results.">
     <meta property="og:url" content="https://raineymotorsports.com/sponsors/">
     <meta property="og:image" content="https://raineymotorsports.com/images/brand/rainey-racing-banner.jpg">
-    <link rel="stylesheet" href="../styles.css?v=34">
+    <link rel="stylesheet" href="../styles.css?v=37">
     <link rel="stylesheet" href="sponsors.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
     <nav class="navbar" id="navbar">
         <div class="container nav-inner">
             <a href="../" class="nav-brand">🏁 RAINEY<span>RACING</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
@@ -164,7 +164,7 @@
             <div class="section-head">
                 <span class="section-kicker">Partner With Us</span>
                 <h2 class="section-title">2027 Sponsorship Packages</h2>
-                <p class="section-intro"><strong>Prices held from 2026</strong> — but your logo now rides on <strong>three karts instead of two</strong>, including the <strong>#14 that won the Box Stock championship</strong>. Cash, product or services — every level gets real visibility.</p>
+                <p class="section-intro"><strong>Prices held from 2026</strong> — and your logo now rides on <strong>three karts instead of two</strong>, including the <strong>#14 that won the Box Stock championship</strong>. Bronze ($100) puts your name on the sponsor wall; <strong>kart logos start at Silver</strong>. Cash, product or services — every level gets real visibility.</p>
             </div>
             <div class="packages-grid">
                 <div class="package-card">
@@ -175,7 +175,7 @@
                         <li>Social media thank-you shoutout</li>
                         <li>Season-long appreciation</li>
                     </ul>
-                    <a href="#inquiry" class="btn btn-outline">Choose Bronze</a>
+                    <a href="#inquiry" class="btn btn-outline" data-package="bronze">Choose Bronze</a>
                 </div>
                 <div class="package-card">
                     <div class="package-tier">Silver</div>
@@ -186,7 +186,7 @@
                         <li>Social media shoutouts</li>
                         <li>Everything in Bronze</li>
                     </ul>
-                    <a href="#inquiry" class="btn btn-outline">Choose Silver</a>
+                    <a href="#inquiry" class="btn btn-outline" data-package="silver">Choose Silver</a>
                 </div>
                 <div class="package-card package-featured">
                     <div class="package-flag">MOST POPULAR</div>
@@ -199,7 +199,7 @@
                         <li>Team photos for your business use</li>
                         <li>Everything in Silver</li>
                     </ul>
-                    <a href="#inquiry" class="btn btn-primary">Choose Gold</a>
+                    <a href="#inquiry" class="btn btn-primary" data-package="gold">Choose Gold</a>
                 </div>
                 <div class="package-card package-champion package-taken">
                     <div class="package-flag package-flag-champ">🏆 Taken for 2027</div>
@@ -215,7 +215,7 @@
                         <li>Everything in Gold</li>
                     </ul>
                     <p class="package-taken-note">Claimed for 2027 by <strong>Steve Thompson</strong> — Affordable Towing &amp; Thompson Auto Repair. One Champion a season, so this one comes open again for 2028.</p>
-                    <a href="#inquiry" class="btn btn-ghost">Ask About 2028</a>
+                    <a href="#inquiry" class="btn btn-ghost" data-package="champion-2028">Ask About 2028</a>
                 </div>
             </div>
             <p class="sp-inkind">📦 <strong>In-kind counts the same as cash.</strong> Tires, parts, fuel, printing, food, labor, a trailer wrap — if it helps us get to the track, it counts toward your level.</p>
@@ -257,7 +257,7 @@
                 </div>
                 <p class="sp-openbonus">🏆 <strong>Worth knowing:</strong> we won the 2026 Box Stock championship and <strong>nobody had the championship bonus claimed</strong>. That $250 was sitting on the table. It is still open for 2027 — and we have already proven we can win it.</p>
                 <p class="perf-note">Back one milestone or all of them — sponsor the results that fit your budget. Want a custom mix? Just reach out.</p>
-                <a href="#inquiry" class="btn btn-primary">Back Us to Win</a>
+                <a href="#inquiry" class="btn btn-primary" data-package="performance">Back Us to Win</a>
             </div>
         </div>
     </section>
@@ -356,7 +356,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Send Sponsorship Inquiry</button>
             </form>
-            <div id="form-message" class="form-message"></div>
+            <div id="form-message" class="form-message" role="status"></div>
 
             <div class="payment-box">
                 <h3>💵 Ready To Make It Official?</h3>
@@ -367,7 +367,6 @@
                         <a class="btn btn-cashapp" href="https://cash.app/$TravisARainey/100">Bronze · $100</a>
                         <a class="btn btn-cashapp" href="https://cash.app/$TravisARainey/250">Silver · $250</a>
                         <a class="btn btn-cashapp" href="https://cash.app/$TravisARainey/500">Gold · $500</a>
-                        <a class="btn btn-cashapp" href="https://cash.app/$TravisARainey/1000">Champion · $1,000</a>
                         <a class="btn btn-cashapp" href="https://cash.app/$TravisARainey">💲 Other Amount</a>
                     </div>
                 </div>
@@ -377,7 +376,6 @@
                         <a class="btn btn-venmo" href="https://venmo.com/Travis-Rainey-13?txn=pay&amp;amount=100">Bronze · $100</a>
                         <a class="btn btn-venmo" href="https://venmo.com/Travis-Rainey-13?txn=pay&amp;amount=250">Silver · $250</a>
                         <a class="btn btn-venmo" href="https://venmo.com/Travis-Rainey-13?txn=pay&amp;amount=500">Gold · $500</a>
-                        <a class="btn btn-venmo" href="https://venmo.com/Travis-Rainey-13?txn=pay&amp;amount=1000">Champion · $1,000</a>
                         <a class="btn btn-venmo" href="https://venmo.com/u/Travis-Rainey-13">💲 Other Amount</a>
                     </div>
                 </div>
@@ -457,5 +455,6 @@
         }
     })();
     </script>
+    <script src="../team-tools.js?v=1"></script>
 </body>
 </html>

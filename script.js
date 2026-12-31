@@ -50,6 +50,7 @@ function animateCount(el) {
 const revealEls = document.querySelectorAll(
     '.about-card, .benefit-item, .driver-card, .video-card, .gallery-item, .package-card, .support-card, .section-head'
 );
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 revealEls.forEach(el => el.classList.add('reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -73,6 +74,8 @@ const statObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 statNumbers.forEach(el => statObserver.observe(el));
 
+}
+
 // --- Lightbox for gallery ---
 const lightbox = document.getElementById('lightbox');
 const lightboxContent = document.getElementById('lightboxContent');
@@ -81,7 +84,7 @@ document.querySelectorAll('.gallery-item').forEach(item => {
     item.addEventListener('click', () => {
         const img = item.querySelector('img');
         if (img) {
-            lightboxContent.innerHTML = `<img src="${img.src}" alt="${img.alt || ''}">`;
+            lightboxContent.replaceChildren(img.cloneNode());
         } else {
             const label = item.getAttribute('data-label') || 'Photo';
             lightboxContent.innerHTML = `<div class="lightbox-placeholder">📷 ${label}<br><small>Add your photo here — see the README</small></div>`;
@@ -196,7 +199,7 @@ if (orderForm) {
 // countdown just shows the off-season message. Nothing else needs touching.
 const SEASON_YEAR = 2027;
 const OFF_SEASON_TITLE = '2027 Season Coming Soon';
-const OFF_SEASON_NOTE = '🏆 2026 Box Stock champions — Camden releases the 2027 dates soon';
+const OFF_SEASON_NOTE = '🏆 2026 Box Stock champions — Camden dates pending · Woodlawn dates are below';
 
 // [month (1-based), day, label, venue?, green-flag hour?, when-text?]
 const RACE_DATES = [];
@@ -214,12 +217,18 @@ const cdTitle = document.getElementById('cdTitle');
 const cdWhen = document.getElementById('cdWhen');
 const cdClock = document.getElementById('cdClock');
 
+// Convert track wall time independently of the visitor's time zone.
+function trackTime(m, d, hour) {
+    const noon = new Date(Date.UTC(SEASON_YEAR, m - 1, d, 18));
+    const localHour = Number(noon.toLocaleString('en-US', {timeZone:'America/Chicago', hour:'numeric', hourCycle:'h23'}));
+    return new Date(+noon + (hour - localHour) * 3600000);
+}
 function nextRace(now) {
     for (const [m, d, label, venue, hour, whenText] of RACE_DATES) {
         const gf = hour || GREEN_FLAG_HOUR;
-        const green = new Date(SEASON_YEAR, m - 1, d, gf, 0, 0);
-        const dayEnd = new Date(SEASON_YEAR, m - 1, d, Math.max(20, gf + 4), 0, 0); // race day runs a few hours past green
-        if (now <= dayEnd) return { green, dayEnd, label, venue: venue || 'Camden Speedway', whenText: whenText || 'green flag ~2:00 PM' };
+        const green = trackTime(m, d, gf);
+        const dayEnd = trackTime(m, d, Math.max(20, gf + 4)); // race day runs a few hours past green
+        if (now <= dayEnd) return { morning: trackTime(m,d,10), green, dayEnd, label, venue: venue || 'Camden Speedway', whenText: whenText || 'green flag ~2:00 PM' };
     }
     return null;
 }
@@ -229,22 +238,24 @@ function updateCountdown() {
     const now = new Date();
     const race = nextRace(now);
     const box = document.querySelector('.countdown');
+    if (box) box.classList.remove('raceday');
     if (!race) {
         cdTitle.textContent = OFF_SEASON_TITLE;
         cdWhen.textContent = OFF_SEASON_NOTE;
         cdClock.style.display = 'none';
         return;
     }
-    const opts = { weekday: 'short', month: 'short', day: 'numeric' };
-    if (now >= new Date(race.green.getFullYear(), race.green.getMonth(), race.green.getDate(), 10, 0, 0) && now <= race.dayEnd) {
+    const opts = { timeZone:'America/Chicago', weekday: 'short', month: 'short', day: 'numeric' };
+    if (now >= race.morning && now <= race.dayEnd) {
         cdTitle.textContent = "It's Race Day!";
-        cdWhen.textContent = '🏁 Come see us at ' + race.venue + ' — racing this afternoon';
+        cdWhen.textContent = '🏁 Come see us at ' + race.venue + ' · ' + race.whenText + ' CT';
         cdClock.style.display = 'none';
         if (box) box.classList.add('raceday');
         return;
     }
+    cdClock.style.display = '';
     cdTitle.textContent = 'Next Race — ' + race.label;
-    cdWhen.textContent = race.green.toLocaleDateString('en-US', opts) + ' · ' + race.whenText + ' · ' + race.venue;
+    cdWhen.textContent = race.green.toLocaleDateString('en-US', opts) + ' · ' + race.whenText + ' CT · ' + race.venue;
     let secs = Math.max(0, Math.floor((race.green - now) / 1000));
     const days = Math.floor(secs / 86400); secs -= days * 86400;
     const hours = Math.floor(secs / 3600); secs -= hours * 3600;

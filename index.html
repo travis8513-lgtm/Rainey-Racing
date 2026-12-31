@@ -11,7 +11,7 @@
     <meta property="og:description" content="2026 Box Stock champions. Three karts run in 2027 — the #14, the 10X and the 3. Sponsor us, follow the season, and grab team merch.">
     <meta property="og:url" content="https://raineymotorsports.com/">
     <meta property="og:image" content="https://raineymotorsports.com/images/brand/rainey-racing-banner.jpg">
-    <link rel="stylesheet" href="styles.css?v=36">
+    <link rel="stylesheet" href="styles.css?v=37">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Racing+Sans+One&family=Orbitron:wght@700;900&display=swap">
@@ -31,7 +31,7 @@
     <nav class="navbar" id="navbar">
         <div class="container nav-inner">
             <a href="#home" class="nav-brand">🏁 RAINEY<span>RACING</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
@@ -57,21 +57,25 @@
             <h1 class="hero-title">RAINEY<span class="hero-title-accent">RACING</span></h1>
             <div class="hero-dirtline">Dirt Kart Racing</div>
             <div class="hero-champ">🏆 2026 Box Stock Points Champions &nbsp;·&nbsp; Camden Speedway</div>
-            <p class="hero-sub">Family-driven dirt go-kart racing out of West Tennessee — and a team that just won a championship. <strong>Three karts run in 2027.</strong> Put your brand on all of them.</p>
+            <p class="hero-sub">Brothers Travis and Ronnie Rainey race family-driven dirt karts out of West Tennessee — and the team just won a championship. <strong>Three karts run in 2027 — the #14, the 10X and the 3.</strong> Put your brand on all of them.</p>
             <div class="hero-actions">
                 <a href="#sponsorship" class="btn btn-primary">Become a 2027 Sponsor</a>
                 <a href="#videos" class="btn btn-ghost">▶ Watch Us Race</a>
+                <a class="btn btn-ghost" href="#schedule">Race Schedule</a>
             </div>
         </div>
         <div class="hero-scroll">SCROLL <span>▾</span></div>
     </section>
 
-    <!-- Team banner -->
+    <nav class="rr-pit" aria-label="Team shortcuts">
+        <a href="#karts">Meet the karts</a><a href="2026/">2026 season recap</a>
+        <a href="#partners">Our sponsors</a><a href="#merch">Team store</a>
+    </nav>
     <!-- Next race countdown -->
     <section class="countdown">
         <div class="container countdown-inner">
-            <div class="countdown-label">⏱ <span id="cdTitle">Next Race</span> <span class="cd-when" id="cdWhen"></span></div>
-            <div class="countdown-clock" id="cdClock">
+            <div class="countdown-label">⏱ <span id="cdTitle">2027 Season Coming Soon</span> <span class="cd-when" id="cdWhen">🏆 2026 Box Stock champions — Camden dates pending · Woodlawn dates are below</span></div>
+            <div class="countdown-clock" id="cdClock" style="display:none">
                 <div class="cd-unit"><span id="cdDays">--</span><small>Days</small></div>
                 <div class="cd-unit"><span id="cdHours">--</span><small>Hours</small></div>
                 <div class="cd-unit"><span id="cdMins">--</span><small>Min</small></div>
@@ -125,19 +129,19 @@
     <section class="stats">
         <div class="container stats-grid">
             <div class="stat">
-                <div class="stat-number" data-target="1">0</div>
+                <div class="stat-number" data-target="1">1</div>
                 <div class="stat-label">Points Championship</div>
             </div>
             <div class="stat">
-                <div class="stat-number" data-target="3">0</div>
+                <div class="stat-number" data-target="3">3</div>
                 <div class="stat-label">Karts Running in 2027</div>
             </div>
             <div class="stat">
-                <div class="stat-number" data-target="12">0</div>
+                <div class="stat-number" data-target="12">12</div>
                 <div class="stat-label">Podiums in 2026</div>
             </div>
             <div class="stat">
-                <div class="stat-number" data-target="1500" data-suffix="+">0</div>
+                <div class="stat-number" data-target="1500" data-suffix="+">1,500+</div>
                 <div class="stat-label">Social Followers</div>
             </div>
         </div>
@@ -340,27 +344,27 @@
                 <h3 class="season-numbers-title">🏁 2026 Season · By The Numbers</h3>
                 <div class="stats-grid">
                     <div class="stat">
-                        <div class="stat-number" data-target="4">0</div>
+                        <div class="stat-number" data-target="4">4</div>
                         <div class="stat-label">Wins in 2026</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="12">0</div>
+                        <div class="stat-number" data-target="12">12</div>
                         <div class="stat-label">Podium Finishes</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="1">0</div>
+                        <div class="stat-number" data-target="1">1</div>
                         <div class="stat-label">Points Championship</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="3">0</div>
+                        <div class="stat-number" data-target="3">3</div>
                         <div class="stat-label">Karts Carrying Your Logo</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-number" data-target="100">100</div>
                         <div class="stat-label">Fans Trackside Every Race Day</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number" data-target="1500" data-suffix="+">0</div>
+                        <div class="stat-number" data-target="1500" data-suffix="+">1,500+</div>
                         <div class="stat-label">Social Media Followers</div>
                     </div>
                 </div>
@@ -413,12 +417,12 @@
                 <h3>Saturday Nights in Woodlawn, TN</h3>
                 <p>Adjoining Hearts Raceway has its 2027 calendar out — <strong>one race a month, the first Saturday, April through September</strong>. We raced there in 2026 and we're planning to make some of these. Which ones we run will be confirmed right here as each one gets close.</p>
                 <div class="schedule-list sched-away-list">
-                    <div class="sched-row"><span class="sched-date">Sat · Apr 3</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
-                    <div class="sched-row"><span class="sched-date">Sat · May 1</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
-                    <div class="sched-row"><span class="sched-date">Sat · Jun 5</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
-                    <div class="sched-row"><span class="sched-date">Sat · Jul 3</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
-                    <div class="sched-row"><span class="sched-date">Sat · Aug 7</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
-                    <div class="sched-row"><span class="sched-date">Sat · Sep 4</span><span class="sched-note">Adjoining Hearts · Race Night</span></div>
+                    <div class="sched-row" data-track-date="2027-04-03"><span class="sched-date">Sat · Apr 3</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
+                    <div class="sched-row" data-track-date="2027-05-01"><span class="sched-date">Sat · May 1</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
+                    <div class="sched-row" data-track-date="2027-06-05"><span class="sched-date">Sat · Jun 5</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
+                    <div class="sched-row" data-track-date="2027-07-03"><span class="sched-date">Sat · Jul 3</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
+                    <div class="sched-row" data-track-date="2027-08-07"><span class="sched-date">Sat · Aug 7</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
+                    <div class="sched-row" data-track-date="2027-09-04"><span class="sched-date">Sat · Sep 4</span><span class="sched-note">Race night · we'll confirm if we're running</span></div>
                 </div>
                 <p class="sched-away-addr">📍 Adjoining Hearts Raceway · 2635 Liverpool Rd, Woodlawn, TN — <a href="https://www.google.com/maps/search/?api=1&amp;query=2635%20Liverpool%20Rd%20Woodlawn%20TN" target="_blank" rel="noopener">Get Directions</a><br>Dates come from the track and can change — always check their page before you go.</p>
             </div>
@@ -900,7 +904,7 @@
             <div class="section-head">
                 <span class="section-kicker">Partner With Us</span>
                 <h2 class="section-title">Sponsorship Packages</h2>
-                <p class="section-intro">Flexible partnerships for every budget. <strong>Prices held from 2026</strong> — but your logo now rides on <strong>three karts instead of two</strong>, including the <strong>#14 that won the 2026 Box Stock championship</strong>. Support us with product, services, or funds; every level gets real visibility.</p>
+                <p class="section-intro">Flexible partnerships for every budget. <strong>Prices held from 2026</strong> — and your logo now rides on <strong>three karts instead of two</strong>, including the <strong>#14 that won the 2026 Box Stock championship</strong>. Bronze ($100) puts your name on the sponsor wall; <strong>kart logos start at Silver</strong>. Support us with product, services, or funds — every level gets real visibility.</p>
                 <p class="section-intro"><a class="sponsors-page-link" href="sponsors/">📄 Everything on one page, ready to share — <strong>raineymotorsports.com/sponsors</strong> ▸</a></p>
             </div>
             <div class="packages-grid">
@@ -912,7 +916,7 @@
                         <li>Social media thank-you shoutout</li>
                         <li>Season-long appreciation</li>
                     </ul>
-                    <a href="#contact" class="btn btn-outline">Choose Bronze</a>
+                    <a href="#contact" class="btn btn-outline" data-package="bronze">Choose Bronze</a>
                 </div>
                 <div class="package-card">
                     <div class="package-tier">Silver</div>
@@ -923,7 +927,7 @@
                         <li>Social media shoutouts</li>
                         <li>Everything in Bronze</li>
                     </ul>
-                    <a href="#contact" class="btn btn-outline">Choose Silver</a>
+                    <a href="#contact" class="btn btn-outline" data-package="silver">Choose Silver</a>
                 </div>
                 <div class="package-card package-featured">
                     <div class="package-flag">MOST POPULAR</div>
@@ -936,10 +940,10 @@
                         <li>Team photos for your business use</li>
                         <li>Everything in Silver</li>
                     </ul>
-                    <a href="#contact" class="btn btn-primary">Choose Gold</a>
+                    <a href="#contact" class="btn btn-primary" data-package="gold">Choose Gold</a>
                 </div>
                 <div class="package-card package-champion">
-                    <div class="package-flag package-flag-champ">🏆 Championship Kart</div>
+                    <div class="package-flag package-flag-champ">2027 · Claimed</div>
                     <div class="package-tier">Champion Partner</div>
                     <div class="package-price">$1,000<span>per season</span></div>
                     <ul class="package-features">
@@ -951,7 +955,8 @@
                         <li>Kart display at your business</li>
                         <li>Everything in Gold</li>
                     </ul>
-                    <a href="#contact" class="btn btn-primary">Become Our Champion Partner</a>
+                    <p class="rr-claimed">Steve Thompson of Affordable Towing &amp; Thompson Auto Repair holds the 2027 spot.</p>
+                    <a href="#contact" class="btn btn-ghost" data-package="champion-2028">Ask About 2028</a>
                 </div>
             </div>
 
@@ -987,7 +992,7 @@
                     </div>
                 </div>
                 <p class="perf-note">Back one milestone or all of them — sponsor the results that fit your budget. Want a custom mix? Just reach out.</p>
-                <a href="#contact" class="btn btn-primary">Back Us to Win</a>
+                <a href="#contact" class="btn btn-primary" data-package="performance">Back Us to Win</a>
             </div>
         </div>
     </section>
@@ -1022,7 +1027,7 @@
     </section>
 
     <!-- Sponsor logos -->
-    <section class="section sponsors-wall">
+    <section id="partners" class="section sponsors-wall">
         <div class="container">
             <div class="section-head">
                 <span class="section-kicker">Proud To Represent</span>
@@ -1231,7 +1236,7 @@
                 </div>
             </div>
 
-            <h3 class="order-title">Place Your Order</h3>
+            <h3 id="order" class="order-title">Place Your Order</h3>
             <p class="order-sub">In stock &amp; ready now — fill this out and we'll reach back out to set up payment and pickup or shipping.</p>
             <form class="contact-form" id="orderForm" action="https://formspree.io/f/mykqbbvg" method="POST">
                 <input type="hidden" name="_subject" value="New Rainey Racing Merch Order">
@@ -1278,9 +1283,10 @@
                     <label for="order-notes">Notes / Special Requests</label>
                     <textarea id="order-notes" name="message" rows="4"></textarea>
                 </div>
+                <output id="rr-total" for="order-item order-size order-qty"></output>
                 <button type="submit" class="btn btn-primary btn-block">Place Order</button>
             </form>
-            <div id="order-message" class="form-message"></div>
+            <div id="order-message" class="form-message" role="status"></div>
         </div>
     </section>
 
@@ -1336,7 +1342,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-block">Send Sponsorship Inquiry</button>
             </form>
-            <div id="form-message" class="form-message"></div>
+            <div id="form-message" class="form-message" role="status"></div>
 
             <!-- Sponsor payment via Cash App -->
             <div class="payment-box">
@@ -1408,7 +1414,7 @@
     </div>
 
     <!-- Bio pop-up -->
-    <div class="bio-modal" id="bioModal">
+    <div class="bio-modal" id="bioModal" role="dialog" aria-modal="true" aria-label="Team biography">
         <div class="bio-panel">
             <button class="bio-close" id="bioClose" aria-label="Close">&times;</button>
             <h3 id="bioName"></h3>
@@ -1418,14 +1424,15 @@
     </div>
 
     <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" id="lightboxClose">&times;</span>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Race photo">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close photo">&times;</button>
         <div class="lightbox-content" id="lightboxContent"></div>
     </div>
 
     <!-- Back to top -->
     <button class="back-to-top" id="backToTop" aria-label="Back to top">▲</button>
 
-    <script src="script.js?v=16"></script>
+    <script src="script.js?v=17"></script>
+    <script src="team-tools.js?v=1"></script>
 </body>
 </html>

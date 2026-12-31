@@ -11,7 +11,7 @@
     <meta property="og:description" content="T-shirt, hat, koozie, decal and sticker from the 2026 Box Stock champions. Free to enter, drawn live Friday January 1.">
     <meta property="og:url" content="https://raineymotorsports.com/giveaway/">
     <meta property="og:image" content="https://raineymotorsports.com/images/brand/rainey-racing-banner.jpg">
-    <link rel="stylesheet" href="../styles.css?v=34">
+    <link rel="stylesheet" href="../styles.css?v=37">
     <link rel="stylesheet" href="giveaway.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
     <nav class="navbar" id="navbar">
         <div class="container nav-inner">
             <a href="../" class="nav-brand">🏁 RAINEY<span>RACING</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
@@ -60,7 +60,7 @@
                 <div class="gw-unit"><b id="gwMins">—</b><small>Mins</small></div>
                 <div class="gw-unit"><b id="gwSecs">—</b><small>Secs</small></div>
             </div>
-            <p class="gw-drawn" id="gwDrawn">🏁 Drawn live on Facebook — Friday, January 1, 2027</p>
+            <p class="gw-drawn" id="gwDrawn">Entries close Dec 31 at 11:59 PM Central · Facebook drawing Jan 1, 2027</p>
 
             <div class="gw-actions">
                 <a href="https://www.facebook.com/profile.php?id=61586701843828" target="_blank" rel="noopener" class="btn btn-primary">📘 Enter on Facebook</a>
@@ -178,8 +178,8 @@
 
     <script>
     (function () {
-        // ---- the one thing to change if the draw date moves ----
-        var DRAW = new Date(2027, 0, 1, 12, 0, 0);   // Fri Jan 1 2027, midday
+        // Entry cutoff from the posted Central time rules
+        var CLOSE = Date.parse("2027-01-01T00:00:00-06:00");
 
         var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
         if (toggle && links) {
@@ -210,10 +210,18 @@
         var clock = document.getElementById('gwClock'), drawn = document.getElementById('gwDrawn');
         function pad(n) { return String(n).padStart(2, '0'); }
         function tick() {
-            var left = Math.floor((DRAW - new Date()) / 1000);
+            var left = Math.ceil((CLOSE - new Date()) / 1000);
             if (left <= 0) {
                 clock.style.display = 'none';
-                drawn.textContent = '🏁 Entries are closed — the winner is announced on our Facebook page';
+                if (document.body.dataset.closed) return;
+                document.body.dataset.closed = 'true';
+                drawn.textContent = 'Entries closed December 31, 2026. Visit Facebook for drawing updates.';
+                document.title = 'Rainey Racing | Fan Pack Giveaway Closed';
+                document.querySelector('.gw-hero h1').textContent = 'Fan Pack Giveaway';
+                document.querySelector('.gw-free').textContent = 'Entries closed';
+                document.querySelector('#enter').style.display = 'none';
+                document.querySelectorAll('a[href="#enter"]').forEach(a => a.remove());
+                document.querySelectorAll('.gw-hero .btn-primary, .nav-cta').forEach(a => a.textContent = 'Visit Facebook');
                 return;
             }
             var d = Math.floor(left / 86400); left -= d * 86400;
@@ -228,5 +236,6 @@
         setInterval(tick, 1000);
     })();
     </script>
+    <script src="../team-tools.js?v=1"></script>
 </body>
 </html>
