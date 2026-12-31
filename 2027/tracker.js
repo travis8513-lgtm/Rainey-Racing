@@ -1,5 +1,5 @@
 /* Builds the 2027 tracker from races.js. No results are typed here. */
-(function () {
+function renderSeason() {
     var RACES = (window.RACES_2027 || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
     var FINAL = window.FINAL_POINTS_2027 || {};
 
@@ -64,14 +64,14 @@
         return { e: e, s: s };
     });
     function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
-    setText('tDays', RACES.length);
+    setText('tDays', new Set(RACES.map(r=>r.date)).size);
     setText('tWins', team.wins);
     setText('tTop3', team.top3);
     setText('tHeat', team.heatWins);
     setText('tGained', team.gained);
     setText('through', RACES.length
-        ? 'Through ' + fmtDate(RACES[RACES.length - 1].date) + ' · ' + RACES.length + ' race day' + (RACES.length === 1 ? '' : 's')
-        : 'Season starts this spring — first green flag at Camden Speedway');
+        ? 'Through ' + fmtDate(RACES[RACES.length - 1].date) + ' · ' + RACES.length + ' event' + (RACES.length === 1 ? '' : 's')
+        : 'Waiting for the first final result');
 
     // ---- class cards ----
     function cmp(now, then) {
@@ -135,4 +135,6 @@
             }).join('');
         }
     }
-})();
+}
+renderSeason();
+window.addEventListener('rr-results',renderSeason);

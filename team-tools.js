@@ -74,7 +74,9 @@
         link.setAttribute('aria-label','Save tentative track date ' + row.dataset.trackDate);
         link.download = 'Woodlawn-' + date + '.ics';
         const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rainey Racing//Schedule//EN',
-            'BEGIN:VEVENT','UID:woodlawn-' + date + '@raineymotorsports.com',
+            // Same UID rule as the race center's schedule, so saving a date in
+            // both places leaves one calendar entry instead of two.
+            'BEGIN:VEVENT','UID:adjoining-hearts-raceway-' + date + '@raineymotorsports.com',
             'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z',
             'DTSTART;VALUE=DATE:' + date, 'STATUS:TENTATIVE','TRANSP:TRANSPARENT',
             'SUMMARY:Adjoining Hearts Raceway - Rainey Racing attendance pending',

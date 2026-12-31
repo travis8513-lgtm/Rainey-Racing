@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Racing+Sans+One&family=Orbitron:wght@700;900&display=swap">
     <link rel="stylesheet" href="logolook.css?v=16">
+    <link rel="stylesheet" href="race-hub/team.css">
 </head>
 <body>
     <!-- Top speed bar -->
@@ -61,28 +62,17 @@
             <div class="hero-actions">
                 <a href="#sponsorship" class="btn btn-primary">Become a 2027 Sponsor</a>
                 <a href="#videos" class="btn btn-ghost">▶ Watch Us Race</a>
-                <a class="btn btn-ghost" href="#schedule">Race Schedule</a>
+                <a class="btn btn-ghost" href="race-hub/#race">Race center ↗</a>
             </div>
         </div>
         <div class="hero-scroll">SCROLL <span>▾</span></div>
     </section>
 
     <nav class="rr-pit" aria-label="Team shortcuts">
-        <a href="#karts">Meet the karts</a><a href="2026/">2026 season recap</a>
-        <a href="#partners">Our sponsors</a><a href="#merch">Team store</a>
+        <a href="race-hub/#garage">Garage</a><a href="race-hub/#drivers">Driver stats</a><a href="race-hub/#trophies">Trophy room</a><a href="race-hub/#calendar">Race dates</a>
+        <a href="race-hub/#partners">Our sponsors</a><a href="#merch">Team store</a>
     </nav>
-    <!-- Next race countdown -->
-    <section class="countdown">
-        <div class="container countdown-inner">
-            <div class="countdown-label">⏱ <span id="cdTitle">2027 Season Coming Soon</span> <span class="cd-when" id="cdWhen">🏆 2026 Box Stock champions — Camden dates pending · Woodlawn dates are below</span></div>
-            <div class="countdown-clock" id="cdClock" style="display:none">
-                <div class="cd-unit"><span id="cdDays">--</span><small>Days</small></div>
-                <div class="cd-unit"><span id="cdHours">--</span><small>Hours</small></div>
-                <div class="cd-unit"><span id="cdMins">--</span><small>Min</small></div>
-                <div class="cd-unit"><span id="cdSecs">--</span><small>Sec</small></div>
-            </div>
-        </div>
-    </section>
+    <div class="rr" id="rr-home"><a href="race-hub/">2027 Race Center</a></div><div id="rr-now" class="rr container"></div><div id="feed" role="status" style="text-align:center"></div>
 
     <!-- Race ticker (broadcast crawl) -->
     <div class="ticker" aria-hidden="true">
@@ -221,7 +211,7 @@
                         <h3>Travis Rainey</h3>
                         <p class="driver-role">Driver · #14 &amp; #10X · Box Stock + RWYB</p>
                         <p class="driver-bio"><strong>2026 Box Stock champion.</strong> Travis took the title in the <strong>#14 Phantom</strong> and still carries the family's yellow-and-purple <strong>10X</strong> in Run What You Brung — racing alongside his brother Ronnie.</p>
-                        <button class="bio-btn" data-bio="bio-travis">Read Full Bio ▸</button>
+                        <button class="bio-btn" data-bio="bio-travis">Read Full Bio ▸</button> <a class="rr-action" href="race-hub/#drivers/Travis">Race record</a>
                     </div>
                 </div>
                 <div class="driver-card driver-3">
@@ -233,7 +223,7 @@
                         <h3>Ronnie Rainey</h3>
                         <p class="driver-role">Driver · #3 · Clone Class</p>
                         <p class="driver-bio">Faith, family, and 35 years of dirt racing — Ronnie pilots the #3 in the Clone Class alongside his brother Travis, with their dad as crew chief.</p>
-                        <button class="bio-btn" data-bio="bio-ronnie">Read Full Bio ▸</button>
+                        <button class="bio-btn" data-bio="bio-ronnie">Read Full Bio ▸</button> <a class="rr-action" href="race-hub/#drivers/Ronnie">Race record</a>
                     </div>
                 </div>
                 <div class="driver-card driver-crew">
@@ -256,7 +246,7 @@
         <div class="container">
             <div class="section-head">
                 <span class="section-kicker">The Machines</span>
-                <h2 class="section-title">Meet The Karts</h2>
+                <h2 class="section-title">Meet The Karts</h2><a class="btn btn-ghost" href="race-hub/#garage">Explore the garage</a>
                 <p class="section-intro">Three karts, three classes — and prime real estate for your brand on every one of them.</p>
             </div>
             <div class="karts-grid">
@@ -269,7 +259,7 @@
                             <li><strong>Class:</strong> Run What You Brung — the 10X moves to RWYB full-time now that the #14 handles Box Stock</li>
                             <li><strong>Motor:</strong> Dad's building the engine and putting performance parts on it for RWYB. (Its box-stock motor swept the heat and feature its first day out in June.)</li>
                             <li><strong>2026 season:</strong> 2 feature wins · 2 heat wins · 6 podiums · 3rd in RWYB points</li>
-                        </ul>
+                        </ul><a class="rr-action" href="race-hub/#garage/10X">Explore #10X</a>
                     </div>
                 </div>
                 <div class="kart-card kart-14">
@@ -284,7 +274,7 @@
                             <li><strong>Now wearing:</strong> New #14 numbers and our sponsor logos (added Sept 27)</li>
                             <li><strong>2026:</strong> Helped Travis lock up the Box Stock points championship 🏆</li>
                             <li><strong>2027 — Powered by:</strong> Affordable Towing &amp; Thompson Auto Repair, our Champion Partner</li>
-                        </ul>
+                        </ul><a class="rr-action" href="race-hub/#garage/14">Explore #14</a>
                     </div>
                 </div>
                 <div class="kart-card kart-3">
@@ -296,7 +286,7 @@
                             <li><strong>Classes:</strong> Clone Class + Run What You Brung</li>
                             <li><strong>New for 2026:</strong> Joined the team in April — Dad had it race-ready in one week</li>
                             <li><strong>2026 season:</strong> 5 podiums · 4th in Clone points · 4th in RWYB points</li>
-                        </ul>
+                        </ul><a class="rr-action" href="race-hub/#garage/3">Explore #3</a>
                     </div>
                 </div>
             </div>
@@ -404,7 +394,7 @@
             <div class="section-head">
                 <span class="section-kicker">Come See Us Race</span>
                 <h2 class="section-title">2027 Race Schedule</h2>
-                <p class="section-intro">Rainey Racing runs <strong>Sunday afternoons</strong> at <strong>Camden Speedway Kart Racing</strong> in Camden, TN. The <strong>2027 Camden dates will be posted here as soon as Camden releases them</strong>, and <strong>Adjoining Hearts Raceway's Saturday nights are already up</strong> below — the 2026 season is in the archive. Come cheer on the <strong>#14</strong>, the <strong>10X</strong> &amp; the <strong>3</strong>!</p>
+                </div><div id="rr-calendar" class="rr"><div><p class="section-intro">Rainey Racing runs <strong>Sunday afternoons</strong> at <strong>Camden Speedway Kart Racing</strong> in Camden, TN. The <strong>2027 Camden dates will be posted here as soon as Camden releases them</strong>, and <strong>Adjoining Hearts Raceway's Saturday nights are already up</strong> below — the 2026 season is in the archive. Come cheer on the <strong>#14</strong>, the <strong>10X</strong> &amp; the <strong>3</strong>!</p>
             </div>
             <div class="sched-2027">
                 <div class="sched-2027-flag">🏁 2027 Season</div>
@@ -426,7 +416,7 @@
                 </div>
                 <p class="sched-away-addr">📍 Adjoining Hearts Raceway · 2635 Liverpool Rd, Woodlawn, TN — <a href="https://www.google.com/maps/search/?api=1&amp;query=2635%20Liverpool%20Rd%20Woodlawn%20TN" target="_blank" rel="noopener">Get Directions</a><br>Dates come from the track and can change — always check their page before you go.</p>
             </div>
-            <details class="season-archive season-archive--sched">
+            </div><details class="season-archive season-archive--sched">
                 <summary><span class="season-archive-label">📂 2026 Race Schedule</span><span class="season-archive-hint">Every date we ran last season — tap to open</span></summary>
                 <div class="season-archive-body">
                     <div class="schedule-list">
@@ -510,6 +500,7 @@
                 <p class="section-intro"><a class="sponsors-page-link" href="2027/">🏁 Follow the 2027 season race by race — <strong>raineymotorsports.com/2027</strong> ▸</a></p>
             </div>
 
+            <div class="rr" id="rr-final"></div>
             <!-- 2026 Season Scoreboard (update these numbers with each race recap) -->
             <div class="scoreboard">
                 <div class="scoreboard-title">🏁 2026 Final Season Scoreboard</div>
@@ -1034,7 +1025,9 @@
                 <h2 class="section-title">Our Sponsors</h2>
                 <p class="section-intro">The businesses that power Rainey Racing. <em>Your logo could be here — see the packages above.</em></p>
             </div>
-            <div class="spotlight spotlight--champ">
+            <div class="rr"><div class="grid partners" id="rr-list"></div></div>
+            <details id="rr-archive" open><summary>Read our original sponsor stories</summary>
+            <div id="rr-legacy"><div class="spotlight spotlight--champ">
                 <div class="spotlight-flag">🏆 2027 Champion Partner</div>
                 <div class="champ-logos">
                     <a class="champ-logo" href="tel:+17313330522">
@@ -1116,7 +1109,8 @@
                 <div class="sponsor-logo-slot">Your Logo Here</div>
             </div>
         </div>
-    </section>
+        </details>
+    </div></section>
 
     <!-- Past community appearance: BBB Creations / All The Things grand opening -->
     <div class="event-feature" id="event">
@@ -1434,5 +1428,6 @@
 
     <script src="script.js?v=17"></script>
     <script src="team-tools.js?v=1"></script>
+    <script type="module" src="race-hub/public.js"></script>
 </body>
 </html>

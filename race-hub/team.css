@@ -1,0 +1,74 @@
+/* Rainey Racing 2027 — race center and team portal.
+   Colours, fonts and the checkered trim match styles.css so the race
+   center reads as the same site. Keep this file identical to the copy
+   in the service folder. */
+.crew{margin:0;background:radial-gradient(circle at 72% 12%,rgba(124,58,237,.30),transparent 52%),radial-gradient(circle at 12% 88%,rgba(37,99,235,.22),transparent 55%),#0d0b18;color:#f4f2fa;min-height:100vh;color-scheme:dark}
+.rr,.rr *{box-sizing:border-box}
+.rr{font:16px/1.6 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;overflow-wrap:anywhere;text-align:left;color:#f4f2fa;--sun:#FFD400;--grape:#7C3AED;--edge:#2b2547;--panel:#17142a;--muted:#a9a3c4;--head:'Bahnschrift','Arial Narrow','Segoe UI',sans-serif;--flag:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px}
+main.rr{max-width:1200px;margin:auto;padding:0 clamp(15px,4vw,46px) 50px}
+.rr .mast,.rr footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding:22px 0;border-bottom:1px solid var(--edge);margin-bottom:22px}
+.rr .mast{border-bottom:none;position:relative;padding-bottom:30px}
+.rr .mast::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:14px;background:var(--flag);border-radius:2px;opacity:.92}
+.rr .mast :first-child{font:800 clamp(19px,4vw,30px)/1 var(--head);letter-spacing:.5px;text-transform:uppercase;color:#fff}
+.rr .mast i{font-style:normal;color:var(--sun)}
+.rr a,.rr small,.rr strong{color:var(--sun)}
+.rr small,.rr .mast span{font:700 13px/1.5 var(--head);letter-spacing:1.8px;text-transform:uppercase;color:var(--sun)}
+.rr h1,.rr h2,.rr h3{color:#fff;line-height:1.1;margin:10px 0 18px;font-weight:800;font-family:var(--head)}
+.rr h1{font-size:clamp(30px,5vw,58px);letter-spacing:.5px;text-transform:uppercase}
+.rr h1::after{content:'';display:block;width:120px;height:14px;margin:16px 0 0;border-radius:3px;background:var(--flag);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.rr h2{font-size:clamp(24px,4vw,38px)}
+.rr h3{font-size:22px}
+.rr p,.rr pre{color:#cfc9e4;margin:10px 0 18px;white-space:pre-wrap;font:inherit}
+.rr nav,.rr .actions{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.rr a{text-decoration:none}
+.rr nav a,.rr .action,.rr button,.rr summary{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 16px;font:700 15px/1.35 var(--head);letter-spacing:.6px;text-transform:uppercase;color:#fff;background:#221c3c;border:1px solid #3b3263;border-radius:8px;cursor:pointer;margin:3px 4px 3px 0;transition:background .2s,color .2s,border-color .2s}
+.rr [aria-current],.rr button[aria-pressed=true],.rr button.primary,.rr nav a:hover,.rr .action:hover,.rr button:hover{background:var(--sun);color:#0d0b18;border-color:var(--sun)}
+.rr [aria-current]{box-shadow:0 0 0 2px rgba(255,212,0,.25)}
+.rr :focus-visible{outline:3px solid #ffdf45;outline-offset:3px}
+.rr .panel,.rr fieldset,.rr .metrics,.rr .split{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:clamp(14px,3vw,28px);margin:18px 0;min-width:0}
+.rr .panel{border-top:3px solid var(--grape)}
+.rr .trophy{border-left:6px solid var(--sun);border-top:1px solid var(--edge);background:linear-gradient(110deg,#2d2208,#17142a)}
+.rr .grid,.rr .twos,.rr .split,.rr .metrics,#rr-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rr .grid .panel{margin:0}
+.rr .metrics,#rr-home{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rr .metrics{font-size:14px;text-align:center;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.rr .metrics b,.rr .result b{display:block;font-family:var(--head);font-size:clamp(26px,5vw,44px);font-weight:800;color:var(--sun)}
+.rr .result{display:flex;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--edge)}
+.rr img{width:100%;height:auto;border-radius:8px}
+.rr .partners img{height:125px;object-fit:contain;margin-bottom:15px}
+.rr label{display:block;margin:14px 0;font-size:15px;font-weight:600}
+.rr input:not([type=checkbox]),.rr select,.rr textarea{display:block;margin-top:6px;color:#fff;background:#0d0b18;border:1px solid #4b4173;border-radius:7px;width:100%;max-width:100%;min-width:0;padding:13px 10px;font:16px/1.45 'Segoe UI',Tahoma,sans-serif}
+.rr input[type=checkbox]{width:21px;height:21px;vertical-align:middle;accent-color:#FFD400}
+.rr dialog{background:#17142a;color:#fff;width:min(620px,96vw);padding:20px;border-radius:14px;border:1px solid var(--edge);max-height:92dvh;overflow:auto}
+.rr dialog::backdrop{background:#04020bd9}
+.rr [role=alert],.rr [role=status]{color:#ffd95f;padding:8px 0}
+.rr #error:not(:empty){position:sticky;bottom:0;background:#5c1430;padding:12px;border-radius:8px}
+.rr #login{max-width:500px;margin:10vh auto}
+#rr-home{max-width:1200px;margin:auto;background:var(--panel);padding:24px;border-block:1px solid var(--edge)}
+#rr-home>div{border-left:3px solid var(--grape);padding-left:18px;font-size:14px;color:#cfc9e4}
+#rr-home>div:nth-child(2){border-left-color:var(--sun)}
+#rr-home>div:nth-child(3){border-left-color:#2563EB}
+#rr-home a,#green-clock{display:block;font-family:var(--head);color:#fff;font-size:21px;font-weight:800;letter-spacing:.4px}
+#rr-home a:hover{color:var(--sun)}
+#rr-home small{display:block;margin-bottom:2px}
+.navbar .nav-brand{white-space:nowrap;flex-shrink:0;font-size:clamp(1rem,1.65vw,1.45rem)}
+@media(min-width:1201px){.navbar .nav-links{gap:clamp(9px,1vw,16px)}.navbar .nav-links a{font-size:.94rem}}
+@media(max-width:720px){
+ .rr .grid,.rr .split,#rr-home{grid-template-columns:1fr}
+ .rr .twos label{min-width:0}
+ .rr nav a,.rr nav button{flex:1 0 40%;margin:0}
+ .rr .result{gap:10px}
+ #rr-home>div{border-left:none;border-top:3px solid var(--grape);padding:14px 0 0}
+ #rr-home>div:nth-child(2){border-top-color:var(--sun)}
+ #rr-home>div:nth-child(3){border-top-color:#2563EB}
+}
+#rr-archive summary{cursor:pointer;color:var(--sun);padding:18px 0;font-weight:800}
+/* Until the live sponsor list has something in it, the stories below are the
+   sponsor section itself — so don't put a "read more" handle above them. */
+.rr:has(#rr-list:empty)+#rr-archive>summary{display:none}
+#rr-list:not(:empty){margin:18px 0}
+#rr-calendar .panel,#rr-final .panel{background:var(--panel)}
+#rr-home b:empty{display:none}
+.rr [hidden]{display:none!important}
+.rr .twos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:400px){.rr .twos{grid-template-columns:1fr;gap:0}.rr .twos label{margin:7px 0}}

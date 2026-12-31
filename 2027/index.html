@@ -17,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Racing+Sans+One&family=Orbitron:wght@700;900&display=swap">
     <link rel="stylesheet" href="../logolook.css?v=11">
+    <link rel="stylesheet" href="../race-hub/team.css">
 </head>
 <body>
     <div class="topbar">
@@ -52,6 +53,7 @@
         </div>
     </header>
 
+    <div class="rr" style="text-align:center"><a class="action" href="../race-hub/">Race center ↗</a><p id="feed" role="status"></p></div>
     <section class="tk-totals">
         <div class="container">
             <div class="tk-totals-grid">
@@ -102,7 +104,7 @@
     </footer>
 
     <script src="races.js?v=1"></script>
-    <script src="tracker.js?v=1"></script>
+    <script src="tracker.js?v=2"></script>
     <script>
     (function () {
         var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
@@ -124,5 +126,6 @@
         });
     })();
     </script>
+    <script type="module" src="../race-hub/public.js"></script>
 </body>
 </html>
