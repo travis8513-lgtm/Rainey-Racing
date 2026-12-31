@@ -52,7 +52,7 @@ main.rr{max-width:1200px;margin:auto;padding:0 clamp(15px,4vw,46px) 50px}
 #rr-home a:hover{color:var(--sun)}
 #rr-home small{display:block;margin-bottom:2px}
 .navbar .nav-brand{white-space:nowrap;flex-shrink:0;font-size:clamp(1rem,1.65vw,1.45rem)}
-@media(min-width:1201px){.navbar .nav-links{gap:clamp(9px,1vw,16px)}.navbar .nav-links a{font-size:.94rem}}
+@media(min-width:1201px){.navbar .nav-links{gap:clamp(8px,.8vw,13px)}.navbar .nav-links a{font-size:.94rem}}
 @media(max-width:720px){
  .rr .grid,.rr .split,#rr-home{grid-template-columns:1fr}
  .rr .twos label{min-width:0}

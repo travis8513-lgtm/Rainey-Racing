@@ -6,6 +6,19 @@ const hub=root+'race-hub/#';
 const link=(href,text)=>'<a class="action" href="'+e(href)+'">'+e(text)+'</a>';
 const img=(file,alt,dir='race')=>'<img src="'+root+'images/'+dir+'/'+encodeURIComponent(file)+'" alt="'+e(alt)+'">';
 let d=seed,revision=-1,offset=0;
+// Static hosting shares final results with the existing season tracker.
+if(!API && globalThis.RACES_2027?.length){
+ const races=seed.races.slice();
+ for(const [i,r] of globalThis.RACES_2027.entries()){
+  const track=r.track||'Camden Speedway';
+  const idx=races.findIndex(x=>x.status==='Tentative'&&x.date===r.date&&
+   x.track.trim().toLowerCase()===track.trim().toLowerCase());
+  const final={...(idx>=0?races[idx]:{time:'',address:''}),...r,track,
+   id:'static-'+i,status:'Final',results:r.results||[]};
+  if(idx>=0)races[idx]=final;else races.push(final);
+ }
+ d={...seed,races};
+}
 const view=$('#view'),home=$('#rr-home'),tracker=$('#tkGrid');
 const routes={race:'Race center',calendar:'Schedule',garage:'Garage',drivers:'Drivers',trophies:'Trophy room',partners:'Sponsors'};
 const route=()=>location.hash.slice(1).split('/');
@@ -20,7 +33,8 @@ const next=()=>ordered(d).find(r=>r.status==='Confirmed'&&r.date>=today());
 const newest=()=>finals(d).at(-1);
 function timing(r){
  if(!r)return 'Awaiting team confirmation';
- return dateText(r.date)+(r.time?' · '+r.time+' CT':' · Time pending');
+ // A finished race needs no start time, so don't nag about a missing one.
+ return dateText(r.date)+(r.time?' · '+e(r.time)+' CT':r.status==='Final'?'':' · Time pending');
 }
 function countdown(){
  const el=$('#green-clock'),r=next();if(!el||!r||live())return;
@@ -28,7 +42,7 @@ function countdown(){
  el.textContent=r.time&&delta>0?Math.floor(delta/86400000)+'d '+Math.floor(delta/3600000%24)+'h '+Math.floor(delta/60000%60)+'m to green':r.date===today()?'Race day':'';
 }
 function row(x){
- return '<article class="result"><b>#'+e(x.kart)+'</b><div>'+driver(x.kart)+' · '+e(x.cls)+'<br>Heat '+(x.heatStart?score(x.heatStart)+' → ':'')+score(x.heat)+' &nbsp; / &nbsp; Feature '+(x.featStart?score(x.featStart)+' → ':'')+score(x.feat)+(x.note?'<p>'+e(x.note)+'</p>':'')+'</div></article>';
+ return '<article class="result"><b>#'+e(x.kart)+'</b><div>'+driver(x.kart)+' · '+e(x.cls)+'<br>Heat '+(x.heatStart?e(score(x.heatStart))+' → ':'')+e(score(x.heat))+' &nbsp; / &nbsp; Feature '+(x.featStart?e(score(x.featStart))+' → ':'')+e(score(x.feat))+(x.note?'<p>'+e(x.note)+'</p>':'')+'</div></article>';
 }
 function event(r){
  return '<article class="panel">'+title(r.status+' / '+timing(r),r.track)+
@@ -61,10 +75,13 @@ function garage(id){
 function history(filter){
  return finals(d).reverse().map(r=>r.results.some(filter)?'<h3>'+dateText(r.date)+' · '+e(r.track)+'</h3>'+r.results.filter(filter).map(row).join(''):'').join('');
 }
+// Recorded 2026 final scoreboard. Keep these figures aligned with the archive.
+const history2026={Travis:{wins:2,podiums:7},Ronnie:{wins:0,podiums:5}};
 function profile(id){
  const p=d.drivers.find(x=>x.id===id)||d.drivers[0],filter=x=>driver(x.kart)===p.id;
- const [wins,pods]=stats(d,filter),tr=p.id==='Travis';
- return title('Behind the wheel',p.id+' Rainey')+'<nav>'+d.drivers.map(a=>link('#drivers/'+a.id,a.id)).join('')+'</nav><div class="split">'+img(p.photo,p.id+' Rainey')+'<div><small>'+entries.filter(([k])=>driver(k)===p.id).map(([k,c])=>'#'+k+' '+c).join(' / ')+'</small><p>'+e(p.bio)+'</p>'+d.karts.filter(k=>driver(k.id)===p.id).map(k=>link('#garage/'+k.id,'Kart #'+k.id)).join('')+'</div></div><small>2027 season</small>'+numbers(filter)+'<small>Recorded career • 2026–27</small>'+metrics([['Feature wins',wins+(tr?2:0)],['Podiums',pods+(tr?7:5)],['Awards',d.awards.filter(a=>a.winner===p.id).length]])+history(filter);
+ const [wins,pods]=stats(d,filter);
+ const prior=history2026[p.id];
+ return title('Behind the wheel',p.id+' Rainey')+'<nav>'+d.drivers.map(a=>link('#drivers/'+a.id,a.id)).join('')+'</nav><div class="split">'+img(p.photo,p.id+' Rainey')+'<div><small>'+entries.filter(([k])=>driver(k)===p.id).map(([k,c])=>'#'+k+' '+c).join(' / ')+'</small><p>'+e(p.bio)+'</p>'+d.karts.filter(k=>driver(k.id)===p.id).map(k=>link('#garage/'+k.id,'Kart #'+k.id)).join('')+'</div></div><small>2027 season</small>'+numbers(filter)+'<small>Recorded career • 2026–27</small>'+metrics([['Feature wins',wins+prior.wins],['Podiums',pods+prior.podiums],['Awards',d.awards.filter(a=>a.winner===p.id&&a.year>=2026&&a.year<=2027).length]])+history(filter);
 }
 function partner(s){
  return '<article class="panel">'+(s.logo?img(s.logo,s.name,'sponsors'):'')+'<small>'+e(s.tier)+'</small><h3>'+e(s.name)+'</h3><p>'+e(s.about)+'</p>'+(s.url?link(s.url,s.url.startsWith('tel:')?'Call '+s.url.slice(4):'Visit partner ↗'):'')+'</article>';
@@ -90,18 +107,23 @@ function render(){
  }
  if(home){
  const r=live()||next(),last=newest();
- home.innerHTML='<div><small>'+e(r?.status||'2027 season')+'</small><a href="'+hub+'race">'+e(r?.track||'Race center')+' ↗</a>'+timing(r)+'<b id="green-clock"></b></div><div><small>Latest result</small><a href="'+hub+'race">'+e(last?.track||'Camden Speedway')+' ↗</a>'+e(last?dateText(last.date)+' · View results':'2026 Box Stock champion')+'</div><div id="rr-spot"></div>';
+ home.innerHTML='<div><small>'+e(r?.status||'2027 season')+'</small><a href="'+hub+'race">'+e(r?.track||'Race center')+' ↗</a>'+timing(r)+'<b id="green-clock"></b></div><div><small>Latest result</small><a href="'+(last?hub+'race':root+'2026/')+'">'+e(last?.track||'Camden Speedway')+' ↗</a>'+e(last?dateText(last.date)+' · View results':'2026 Box Stock champion')+'</div><div id="rr-spot"></div>';
  rotate();
+ // Static mode shows the newest finished race under the schedule, but leaves
+ // #rr-calendar alone: that block holds the hand-written 2027 schedule, the
+ // Adjoining Hearts card and its directions, none of which are in races.js.
+ if(!API&&last)$('#rr-final').innerHTML=event(last);
  if(API&&revision>=0){
  $('#rr-now').innerHTML=live()?event(live()):'';
  $('#rr-calendar').innerHTML=schedule();
  $('#rr-final').innerHTML=last?event(last):'';
  $('#rr-list').innerHTML=d.sponsors.map(partner).join('');
  const archive=$('#rr-archive');
- if(archive&&!archive.dataset.loaded){archive.open=false;archive.dataset.loaded='true'}
+ if(archive&&!d.sponsors.length)archive.open=true;
+ if(archive&&d.sponsors.length&&!archive.dataset.loaded){archive.open=false;archive.dataset.loaded='true'}
  for(const p of d.drivers){
   const el=$('.driver-'+(p.id==='Travis'?'10x':'3')+' .driver-bio');
-  if(el)el.textContent=p.bio;
+  if(el && p.bio && p.bio!==seed.drivers.find(x=>x.id===p.id)?.bio)el.textContent=p.bio;
  }
  }
  }
@@ -139,7 +161,7 @@ async function update(){
 }
 // Fans only see a status line where it tells them something useful: on the
 // race center itself. The home and tracker pages stay quiet until connected.
-const idle=view?'Race nights and results post here once the season starts.':'';
+const idle=view&&!finals(d).length?'Race nights and results post here once the season starts.':'';
 if($('#feed'))$('#feed').textContent=API?'Checking team updates…':idle;
 render();update();
 setInterval(()=>{if(!document.hidden){update();countdown()}},30000);
