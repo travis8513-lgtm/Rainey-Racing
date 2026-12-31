@@ -63,7 +63,10 @@ function calendarFile(r){
  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.map(l=>l.replace(/(.{73})(?=.)/gu,'$1\r\n ')).join('\r\n'));
 }
 function schedule(){
- return '<p>All times Central. Tentative dates come from the track. Check here before leaving. Saved dates do not update automatically.</p>'+ordered(d).map(r=>
+ return '<p>All times Central. Tentative dates come from the track. Check here before leaving. Saved dates do not update automatically.</p>'+races(ordered(d));
+}
+function races(list){
+ return list.map(r=>
  '<article class="panel"><small>'+e(r.status)+' · '+timing(r)+'</small><h3>'+e(r.track)+'</h3><p>'+e(r.note)+'</p>'+
  (['Confirmed','Tentative'].includes(r.status)&&r.date>=today()?'<a class="action" download="Rainey-'+r.date+'.ics" href="'+e(calendarFile(r))+'">Save '+r.status.toLowerCase()+' date</a>':'')+
  (r.address&&!['Cancelled','Rainout'].includes(r.status)?link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.address),'Directions'):'')+'</article>').join('');
@@ -115,7 +118,13 @@ function render(){
  if(!API&&last)$('#rr-final').innerHTML=event(last);
  if(API&&revision>=0){
  $('#rr-now').innerHTML=live()?event(live()):'';
- $('#rr-calendar').innerHTML=schedule();
+ // Replace only the dated rows inside the schedule section. The written venue
+ // guidance, the Adjoining Hearts address and the directions link are not in
+ // the database and must survive a connected feed.
+ const home27=$('#rr-camden-dates'),away=$('#rr-away-dates');
+ const camden=r=>r.track.trim().toLowerCase()==='camden speedway';
+ if(home27&&ordered(d).some(camden))home27.innerHTML='<div class="sched-2027-flag">🏁 2027 Season</div><h3>2027 Camden Dates</h3>'+races(ordered(d).filter(camden));
+ if(away&&ordered(d).some(r=>!camden(r)))away.innerHTML=races(ordered(d).filter(r=>!camden(r)));
  $('#rr-final').innerHTML=last?event(last):'';
  $('#rr-list').innerHTML=d.sponsors.map(partner).join('');
  const archive=$('#rr-archive');

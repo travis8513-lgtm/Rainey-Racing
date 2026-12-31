@@ -27,15 +27,22 @@ export const seed={
  {id:'10X',motor:'RWYB • family-built motor',chassis:'',photo:'rr-81.jpg',story:'The yellow and purple go back to Dad’s Mini Stock. Travis keeps the original number on dirt in Run What You Brung.'},
  {id:'3',motor:'Clone / RWYB',chassis:'',photo:'rr-106.jpg',story:'Dad had the blue and yellow #3 ready in a week. Ronnie took fourth in both Clone and RWYB points in 2026.'}],
  drivers:[
- {id:'Travis',photo:'rr-80.jpg',bio:'Travis grew up spending Saturday nights at the dirt track with his dad. Now he races the #14 and carries the family’s yellow and purple 10X into another season.'},
- {id:'Ronnie',photo:'rr-86.jpg',bio:'Ronnie started racing at ten. He brings decades of dirt racing experience to the blue #3, with his brother on the team and their dad turning the wrenches.'}],
+ // These read the same as the driver cards on the home page on purpose. The
+ // page only takes a bio from the service when it differs from this one, so
+ // matching here is what stops a connected feed shortening what is written
+ // on the site.
+ {id:'Travis',photo:'rr-80.jpg',bio:'2026 Box Stock champion. Travis took the title in the #14 Phantom and still carries the family’s yellow-and-purple 10X in Run What You Brung — racing alongside his brother Ronnie.'},
+ {id:'Ronnie',photo:'rr-86.jpg',bio:'Faith, family, and 35 years of dirt racing — Ronnie pilots the #3 in the Clone Class alongside his brother Travis, with their dad as crew chief.'}],
  sponsors:[
- ['Affordable Towing','24-hour towing, lockouts and jump starts in Springville.','tel:+17313330522','affordable-towing.png','Champion Partner'],
- ['Thompson Auto Repair','Steve Thompson’s repair shop in Springville, Tennessee.','tel:+17313364063','thompson-auto-repair.png','Champion Partner'],
- ["Bubba’s Hot Dogs",'The first business to back Rainey Racing.','','bubbas.jpg','Team partner'],
- ['Pouring Rein','Mobile coffee and dirty sodas.','','pouring-rein.jpg','Team partner'],
- ['BBB Creations & DTF Printing','Team apparel and printing in Camden.','https://www.facebook.com/groups/945842354046545/','bbb-creations.jpg','Merch partner'],
- ['Superb Athletes','Speed and agility training with Kory Wilson.','https://superbathletes.com','superb-athletes.png','Team partner']
+ // Short versions of the sponsor stories further down the home page. Those
+ // stories stay on the page either way; these lines are what the race center
+ // and a connected sponsor wall show.
+ ['Affordable Towing','Steve Thompson’s own truck — local and long-range towing, lockouts and jump starts out of Springville, around the clock.','tel:+17313330522','affordable-towing.png','Champion Partner'],
+ ['Thompson Auto Repair','Steve Thompson’s repair shop in Springville, Tennessee — the wrench work behind our Champion Partner.','tel:+17313364063','thompson-auto-repair.png','Champion Partner'],
+ ["Bubba’s Hot Dogs",'Our very first sponsor. They believed in this team from the start and their name rides on every kart we put on the dirt.','','bubbas.jpg','Team partner'],
+ ['Pouring Rein','Mobile coffee and dirty sodas — a small business that backed grassroots racing and rode on every heat race we won in 2026.','','pouring-rein.jpg','Team partner'],
+ ['BBB Creations & DTF Printing','Our merch partner in Camden — every shirt, hat and decal the team sells is printed by them.','https://www.facebook.com/groups/945842354046545/','bbb-creations.jpg','Merch partner'],
+ ['Superb Athletes','Speed and agility training with Kory Wilson, on all three karts for 2027.','https://superbathletes.com','superb-athletes.png','Team partner']
  ].map(([name,about,url,logo,tier],i)=>({id:'partner-'+i,name,about,url,logo,tier})),
  awards:[{id:'camden26',year:2026,name:'Box Stock points champion',track:'Camden Speedway',winner:'Travis',kart:'14'}],
  stock:products.flatMap(([item,options,prices],i)=>options.map((size,j)=>({id:'sku-'+i+'-'+j,item,size,price:prices[j],pair:i===4?12:0,qty:null,active:true})))
